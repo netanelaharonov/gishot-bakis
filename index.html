@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8e9">
+  <title>גישות בכיס 🎁</title>
+  <meta name="description" content="ערכת SOS למנהלים ביום שאחרי הזום — מהדורת הבוגרים 2026">
+  <meta property="og:title" content="גישות בכיס 🎁">
+  <meta property="og:description" content="ערכת SOS למנהלים ביום שאחרי הזום — בחרו מצב וקבלו מרשם ניהולי, שאלה טובה וכלי למחר בבוקר.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="he_IL">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+  <style>
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0;
+      background: #fff8e9;
+      color: #25384a;
+      font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom);
+      overflow-x: hidden;
+    }
+    main {
+      max-width: 760px;
+      margin: auto;
+      padding: 24px;
+    }
+    header {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+    h1 {
+      font-size: clamp(36px, 9.5vw, 72px);
+      margin: 10px 0 8px;
+      color: #63458b;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: clamp(19px, 4.8vw, 22px);
+      line-height: 1.35;
+    }
+    p {
+      line-height: 1.65;
+    }
+    .tag {
+      background: #ffe18a;
+      padding: 7px 14px;
+      border-radius: 30px;
+      display: inline-block;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: 0;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: right;
+      color: #25384a;
+      background: #fff;
+      box-shadow: 0 3px 0 #e8dfd0;
+      font-weight: bold;
+      min-height: 88px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      overflow-wrap: break-word;
+    }
+    button:nth-child(3n+1) { background: #e0f0f5; }
+    button:nth-child(3n+2) { background: #f0e4f8; }
+    button:nth-child(3n) { background: #fff0b8; }
+    button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #e8dfd0;
+    }
+    button.selected {
+      outline: 3px solid #63458b;
+      outline-offset: -2px;
+    }
+    button:focus-visible {
+      outline: 3px solid #63458b;
+    }
+    button span {
+      display: block;
+      font-size: 27px;
+      margin-bottom: 8px;
+    }
+    #result {
+      background: white;
+      border: 2px dashed #b59bc9;
+      border-radius: 20px;
+      padding: 22px;
+      margin: 22px 0;
+      scroll-margin: 18px;
+    }
+    #result h2 {
+      color: #63458b;
+      margin-top: 6px;
+    }
+    .action {
+      background: #e6f1df;
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+    .action p {
+      margin: 6px 0 0;
+    }
+    footer {
+      text-align: center;
+      border-top: 1px solid #e2d8c9;
+      margin-top: 30px;
+      padding: 20px 0;
+    }
+    small {
+      color: #645d65;
+    }
+    .wide {
+      width: 100%;
+      text-align: center;
+      min-height: 54px;
+      padding: 15px 18px;
+      margin-top: 4px;
+      font-size: 16px;
+    }
+    @media (max-width: 480px) {
+      main { padding: 16px 14px 24px; }
+      header { padding: 16px 0 12px; }
+      .grid { gap: 10px; }
+      button {
+        padding: 14px 12px;
+        font-size: 15px;
+        line-height: 1.35;
+        min-height: 84px;
+      }
+      button span {
+        font-size: 24px;
+        margin-bottom: 6px;
+      }
+      #result {
+        padding: 18px 16px;
+        margin: 18px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tag">מהדורת הבוגרים • 2026</div>
+      <h1>גישות בכיס 🎁</h1>
+      <h2>ערכת SOS למנהלים ביום שאחרי הזום</h2>
+      <p>התחלנו כריבועים על המסך. סיימנו כמומחים בייעוץ ארגוני, בניהול קשב ובהנהון אסטרטגי!</p>
+      <small>מצלמה: לבחירתכם. ראש פתוח: מומלץ בחום.</small>
+    </header>
+
+    <h2>מה מצבכם היום?</h2>
+    <div class="grid" id="grid"></div>
+
+    <section id="result" aria-live="polite">
+      <h2>המרשם הניהולי שלכם מחכה כאן</h2>
+      <p>בחרו מצב וקבלו מנה קטנה של הומור, שאלה טובה וכלי למחר בבוקר.</p>
+    </section>
+
+    <button class="wide" id="random" type="button">🎲 הפתיעו אותי במרשם אקראי</button>
+
+    <footer>
+      <h2>הקורס נגמר. החיבור נשאר. ❤️</h2>
+      <p>לקבוצת מנהלים מופלאה, שהפכה שעות מול המסך לחוויה של למידה, צחוק וחיבור. קחו איתכם את הסקרנות, את השאלות הטובות ואת האנשים. תודה לנחי על ההובלה ולכולכם על הדרך המשותפת.</p>
+      <b>באהבה ממני אליכם, ורד</b>
+      <p><small>שי אישי ולא רשמי לבוגרי הקורס. הכלים הם הצעות כלליות, לא תמלול של הקורס או דברי המנחה.</small></p>
+    </footer>
+  </main>
+
+  <script>
+    const data = [
+      ['🤯', 'הצוות מוציא אותי מדעתי', 'לפני שמזמינים יועץ, כדאי לבדוק אם גם אנחנו חלק מהמערכת.', 'מה בהתנהלות שלי עשוי להשפיע על המצב?', 'כתבו עובדה אחת, פרשנות אחת ושאלה אחת לצוות.'],
+      ['🚧', 'כולם מתנגדים לשינוי', 'מזל טוב! קיבלתם חומר לאבחון ארגוני בחינם.', 'מה אנשים חוששים לאבד?', 'שוחחו עם שני אנשים ושאלו מה יקל עליהם את המעבר.'],
+      ['🗓️', 'עוד ישיבה שלא נגמרת', 'הנהון אסטרטגי אינו תוכנית עבודה.', 'עם איזו החלטה נרצה לצאת?', 'הגדירו תוצאה, אחראי ומועד לפני סיום הישיבה.'],
+      ['🔋', 'נגמרה לי הסוללה', 'הפעם אפשר לכבות מצלמה. הקורס נגמר!', 'מה באמת חייב לקרות היום?', 'בחרו משימה אחת לדחות וקחו הפסקה קצרה.'],
+      ['🧩', 'יש קונפליקט בצוות', 'לא כל ויכוח דורש מודל. לפעמים הוא דורש אוזניים.', 'מה חשוב לכל צד?', 'בקשו מכל צד לתאר צורך בלי להאשים. חפשו מטרה משותפת.'],
+      ['💡', 'אני צריכה לקבל החלטה', 'זהירות: עוד מודל עלול להופיע בכל רגע.', 'מה אני יודעת ומה אני רק מניחה?', 'רשמו שתי חלופות, יתרון וסיכון לכל אחת.'],
+      ['🔍', 'אני כבר מאבחנת את המשפחה', 'תופעת לוואי מוכרת: גם ארוחת שישי הפכה למקרה בוחן.', 'האם ביקשו ממני ייעוץ בכלל?', 'הקשיבו בלי להציע פתרון. כן, גם זה כלי.'],
+      ['❤️', 'אני מתגעגעת לקבוצה', 'הון אנושי שלא נכנס לאקסל.', 'עם מי הייתי רוצה לחשוב יחד היום?', 'שלחו הודעה לאחד מחברי הקורס והציעו שיחת עמיתים קצרה.'],
+      ['🎤', 'שכחתי שאני על מיוט', 'לפחות אף אחד לא קטע אותי.', 'האם המסר שלי באמת הגיע?', 'נסחו את המסר במשפט אחד ובקשו מהצד השני לשקף אותו.'],
+      ['🧭', 'אני לא יודעת מאיפה להתחיל', 'לא חייבים לפתוח מצגת כדי לפתוח תהליך.', 'מה הפער בין המצוי לרצוי?', 'בחרו צעד קטן שאפשר לבדוק השבוע.']
+    ];
+
+    const grid = document.getElementById('grid');
+    const result = document.getElementById('result');
+    const buttons = [];
+    let currentIndex = -1;
+
+    function show(i) {
+      currentIndex = i;
+      const d = data[i];
+      buttons.forEach((btn, idx) => {
+        const active = idx === i;
+        btn.classList.toggle('selected', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      result.innerHTML =
+        `<small>המרשם הניהולי שלכם</small>` +
+        `<h2>${d[0]} ${d[2]}</h2>` +
+        `<p><b>שאלה לקחת לדרך:</b><br>${d[3]}</p>` +
+        `<div class="action"><b>כלי למחר בבוקר</b><p>${d[4]}</p></div>`;
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    data.forEach((d, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `<span>${d[0]}</span>${d[1]}`;
+      b.onclick = () => show(i);
+      buttons.push(b);
+      grid.append(b);
+    });
+
+    document.getElementById('random').onclick = () => {
+      let next = Math.floor(Math.random() * data.length);
+      if (data.length > 1 && next === currentIndex) {
+        next = (next + 1) % data.length;
+      }
+      show(next);
+    };
+  </script>
+</body>
+</html>
